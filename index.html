@@ -37,6 +37,17 @@
             height: 100%;
         }
     </style>
+    <script>
+        // 画像読み込みエラー時にプレースホルダーを表示する関数（画像読み込み前に定義）
+        function handleImageError(img) {
+            if (!img || !img.parentElement) return;
+            const parent = img.parentElement;
+            const noImgDiv = document.createElement('div');
+            noImgDiv.className = "no-image-box absolute inset-0";
+            noImgDiv.innerHTML = `<div class="text-center p-2"><i class="fas fa-image-slash text-xl mb-1 block"></i><span>画像無し</span></div>`;
+            parent.replaceChild(noImgDiv, img);
+        }
+    </script>
 </head>
 <body class="bg-slate-50 text-gray-800 antialiased selection:bg-secondary selection:text-white relative">
     
@@ -184,18 +195,19 @@
                 <div class="bg-slate-50 rounded-3xl shadow-soft border border-gray-100 overflow-hidden flex flex-col justify-between">
                     <div class="p-8 bg-gradient-to-r from-blue-900 to-primary text-white">
                         <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold">12歳～一般</span>
-                        <h4 class="text-2xl font-black mt-3">第61回江村杯混合ダブルス団体戦</h4>
+                        <h4 class="text-2xl font-black mt-3">第63回江村杯混合ダブルス団体戦</h4>
                     </div>
                     <div class="p-8 space-y-4 flex-grow">
-                        <div class="flex items-center gap-3 text-sm text-gray-600"><i class="fas fa-calendar-alt text-secondary w-5"></i><span>2026年9月21日（月曜日・祝日）</span></div>
-                        <div class="flex items-center gap-3 text-sm text-gray-600"><i class="fas fa-map-marker-alt text-secondary w-5"></i><span>豊中市立庄内体育館</span></div>
-                        <div class="flex items-center gap-3 text-sm text-red-600 font-bold"><i class="fas fa-clock w-5"></i><span>申込締切: 2026年9月6日（日）</span></div>
-                        <div class="flex items-center gap-3 text-sm text-secondary font-bold"><i class="fas fa-users w-5"></i><span>残りエントリー数: 0チーム</span></div>
+                        <div class="flex items-center gap-3 text-sm text-gray-600"><i class="fas fa-calendar-alt text-secondary w-5"></i><span>2027年3月21日（日）</span></div>
+                        <div class="flex items-center gap-3 text-sm text-gray-600"><i class="fas fa-map-marker-alt text-secondary w-5"></i><span>豊中市立千里体育館</span></div>
+                        <div class="flex items-center gap-3 text-sm text-gray-600"><i class="fas fa-trophy text-secondary w-5"></i><span>種目：調整中</span></div>
+                        <div class="flex items-center gap-3 text-sm text-red-600 font-bold"><i class="fas fa-clock w-5"></i><span>申込締切: 調整中</span></div>
+                        <div class="flex items-center gap-3 text-sm text-secondary font-bold"><i class="fas fa-users w-5"></i><span>残りエントリー数: 40チーム</span></div>
                         <p class="text-sm text-gray-500 pt-2 border-t border-gray-100">男子複、女子複、混合複による混合ダブルス団体戦です。</p>
                     </div>
                     <div class="p-8 pt-0 flex gap-4">
-                        <button onclick="openResultModal('https://drive.google.com/file/d/1wZXfMCkpuHK5ErwuuK67_26DbjI88UKN/preview', '第61回大会要項')" class="flex-1 bg-white hover:bg-gray-100 text-gray-700 py-3 rounded-xl font-bold text-sm text-center border border-gray-200 transition">要項(PDF)</button>
-                        <span class="flex-1 bg-slate-200 text-slate-600 py-3 rounded-xl font-bold text-sm text-center cursor-default">終了しました</span>
+                        <span class="flex-1 bg-white text-gray-500 py-3 rounded-xl font-bold text-sm text-center border border-gray-200 cursor-default">要項（12/21にUP）</span>
+                        <span class="flex-1 bg-slate-200 text-slate-600 py-3 rounded-xl font-bold text-sm text-center cursor-default">受付開始予定は12/21</span>
                     </div>
                 </div>
 
@@ -206,7 +218,8 @@
                     </div>
                     <div class="p-8 space-y-4 flex-grow">
                         <div class="flex items-center gap-3 text-sm text-gray-600"><i class="fas fa-calendar-alt text-secondary w-5"></i><span>2027年1月10日（日）</span></div>
-                        <div class="flex items-center gap-3 text-sm text-gray-600"><i class="fas fa-map-marker-alt text-secondary w-5"></i><span>豊中市立庄内体育館予定</span></div>
+                        <div class="flex items-center gap-3 text-sm text-gray-600"><i class="fas fa-map-marker-alt text-secondary w-5"></i><span>豊中市立庄内体育館</span></div>
+                        <div class="flex items-center gap-3 text-sm text-gray-600"><i class="fas fa-trophy text-secondary w-5"></i><span>種目：3ミックス団体戦</span></div>
                         <div class="flex items-center gap-3 text-sm text-red-600 font-bold"><i class="fas fa-clock w-5"></i><span>申込締切: 2026年12月27日（日）</span></div>
                         <div class="flex items-center gap-3 text-sm text-secondary font-bold"><i class="fas fa-users w-5"></i><span>残りエントリー数: 3チーム</span></div>
                         <p class="text-sm text-gray-500 pt-2 border-t border-gray-100">3ミックス団体戦です。</p>
@@ -427,13 +440,21 @@
                     <span class="w-10 h-10 rounded-xl bg-secondary text-white flex items-center justify-center text-xl shadow-sm"><i class="fas fa-layer-group"></i></span>
                     2. 参加資格とクラス分け（レベルの目安）
                 </h3>
-                <p class="text-gray-600 mb-6">ご自身のレベルに合わせてエントリーできるよう、複数のクラス（部）をご用意しています。</p>
+                <div class="bg-orange-50/70 border border-orange-200/80 rounded-2xl p-5 mb-6">
+                    <h4 class="font-bold text-primary mb-1.5 flex items-center gap-2 text-base">
+                        <i class="fas fa-users text-secondary"></i>
+                        団体戦エントリー時のチームランクについて
+                    </h4>
+                    <p class="text-sm text-gray-700 leading-relaxed">
+                        チーム内に上位ランクの方が2名以上含まれる場合、男女の区別なくその上位のランクでエントリーすること。上位ランクの方が2ランク下げてのエントリーは不可です。
+                    </p>
+                </div>
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="bg-slate-50 p-6 rounded-2xl border border-gray-100">
                         <span class="inline-block bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded mb-2">上級</span>
                         <h4 class="text-lg font-bold text-primary mb-2">1部</h4>
-                        <p class="text-sm text-gray-600">7年以上の経験者。または現在も競技者として精力的に活動している上級者。</p>
+                        <p class="text-sm text-gray-600">特になし。</p>
                     </div>
                     <div class="bg-slate-50 p-6 rounded-2xl border border-gray-100">
                         <span class="inline-block bg-orange-100 text-orange-700 text-xs font-bold px-2 py-1 rounded mb-2">中上級</span>
@@ -618,14 +639,6 @@
                     item.style.display = 'none';
                 }
             });
-        }
-
-        function handleImageError(img) {
-            const parent = img.parentElement;
-            const noImgDiv = document.createElement('div');
-            noImgDiv.className = "no-image-box absolute inset-0";
-            noImgDiv.innerHTML = `<div class="text-center p-2"><i class="fas fa-image-slash text-xl mb-1 block"></i><span>画像無し</span></div>`;
-            parent.replaceChild(noImgDiv, img);
         }
 
         const aiChatToggle = document.getElementById('ai-chat-toggle');
